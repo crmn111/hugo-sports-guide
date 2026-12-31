@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Calories &amp; Apple Watch — Hugo's Sports Guide</title>
+  <meta name="description" content="An Apple Watch plan and on-device calorie calculator for Hugo — steps, rings, workouts and a weekly log. Numbers stay on this device only.">
+  <link rel="canonical" href="https://crmn111.github.io/hugo-sports-guide/tracker.html">
+  <meta property="og:title" content="Calories &amp; Apple Watch — Hugo's Sports Guide">
+  <meta property="og:description" content="An Apple Watch plan and on-device calorie calculator for Hugo — steps, rings, workouts and a weekly log. Numbers stay on this device only.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://crmn111.github.io/hugo-sports-guide/tracker.html">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="site-logo" href="index.html">
+        <span class="logo-mark" aria-hidden="true">H</span>
+        <span class="logo-text"><strong>Hugo's</strong><span>Sports Guide</span></span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <button class="menu-button" type="button" popovertarget="site-menu" popovertargetaction="toggle" aria-controls="site-menu" aria-expanded="false">Menu</button>
+        <ul id="site-menu" class="site-menu" popover="auto">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="gyms.html">Gyms</a></li>
+        <li><a href="sports.html">Sports &amp; clubs</a></li>
+        <li><a href="coaching.html">Coaching &amp; nutrition</a></li>
+        <li><a href="health.html">Health reset</a></li>
+        <li><a href="tracker.html" aria-current="page">Calorie tracker</a></li>
+        <li><a href="whats-new.html">What's new</a></li>
+        <li><a class="nav-cta" href="questionnaire.html">Questionnaire</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <section class="page-hero" aria-labelledby="page-title">
+      <div class="hero-inner">
+        <ol class="crumbs"><li><a href="index.html">Home</a></li> <li>Calories &amp; Apple Watch</li></ol>
+        <p class="kicker">Steps · rings · calculator</p>
+        <h1 id="page-title">Calories &amp; Apple Watch</h1>
+        <p class="lede">A practical plan for burning more with the Apple Watch, plus a calorie calculator and weekly log that stay on this device. Progress over perfection — small daily wins add up.</p>
+        
+      </div>
+    </section>    <div class="wrap">
+
+      <section class="section">
+        <div class="card">
+          <h3>Your numbers stay on this device only</h3>
+          <p>Everything below is calculated in the browser. Inputs and the weekly log are saved in localStorage on this phone or computer — nothing is sent to a server, and there is no analytics. Clear the saved data any time.</p>
+          <p class="form-actions">
+            <button type="button" class="btn btn-ghost-dark" id="clear-data">Clear my data</button>
+          </p>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="watch-plan">
+        <div class="section-head">
+          <h2 id="watch-plan">Apple Watch plan</h2>
+        </div>
+        <p class="sub">Warm, practical habits that fill the rings and burn more over time. Watch calorie numbers are estimates — use them for trends, not exact counting.</p>
+
+        <div class="stack" style="margin-top:1rem">
+          <article class="card teal">
+            <h3>1. Steps — build to 10,000 a day</h3>
+            <p>Aim for 10,000 steps a day, building up by 1,000 a week from 6,000. Check the total in the Fitness app on iPhone, or on the watch in the Activity app or a steps complication. Every extra walk counts.</p>
+            <div class="table-wrapper" style="margin-top:1rem">
+              <table>
+                <caption>Daily step targets</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Week of</th>
+                    <th scope="col">Daily steps</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">4 January</th>
+                    <td data-label="Daily steps">6,000</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">11 January</th>
+                    <td data-label="Daily steps">7,000</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">18 January</th>
+                    <td data-label="Daily steps">8,000</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">25 January</th>
+                    <td data-label="Daily steps">9,000</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">1 February</th>
+                    <td data-label="Daily steps">10,000</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p><strong>Easy ways to add steps</strong></p>
+            <ul class="plain">
+              <li>Walk to the bus stop or the shops instead of a short drive when you can</li>
+              <li>A 20 to 30 minute walk after dinner</li>
+              <li>Take the stairs</li>
+              <li>Walk while on calls or listening to podcasts</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <h3>2. Activity rings — Move, Exercise, Stand</h3>
+            <p>Set the Move goal (active calories) to a realistic start, for example 400 kcal, then raise it by about 50 each week toward roughly 600. Keep Exercise at 30 minutes a day and Stand at 12 hours. On the watch, open the Activity app, scroll down and tap Change Goals. Protect the streak — a quiet day that still closes the rings is a win.</p>
+          </article>
+
+          <article class="card amber">
+            <h3>3. Workouts — start one every time</h3>
+            <p>Open Workout on the watch for every gym session (Traditional Strength Training) and every walk (Outdoor Walk). That way the calories count properly and the rings fill. Starting the workout is the small habit that makes the data useful.</p>
+          </article>
+
+          <article class="card teal">
+            <h3>4. Sleep — schedule and Wind Down</h3>
+            <p>In the Health app, set a Sleep Schedule with a fixed wake-up alarm that matches the weekly wake-up targets on the <a href="health.html">Health reset</a> page. Add Wind Down an hour before bed. Check how sleep went in the Health app the next day — consistency beats perfection.</p>
+          </article>
+
+          <article class="card">
+            <h3>5. Weight and trends</h3>
+            <p>Log weight once a week in the Health app under Body Measurements — same day, morning, after waking. Look at the weekly trend rather than daily ups and downs. Water, food timing and hormones move the scale day to day; the week tells a clearer story.</p>
+          </article>
+
+          <article class="card amber">
+            <h3>6. Competition (optional)</h3>
+            <p>Share Activity with a friend or family member and try a 7-day competition. A little friendly pressure can make closing the rings more fun — only if it feels motivating, not stressful.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="calculator">
+        <div class="section-head">
+          <h2 id="calculator" class="teal">Calorie calculator</h2>
+        </div>
+        <p class="sub">Enter your own numbers below. Fields start empty — nothing personal is hard-coded. Results update as you type and are remembered on this device only.</p>
+
+        <form id="calc-form" class="card" style="margin-top:1rem" aria-labelledby="calculator" novalidate>
+          <div class="form-grid">
+            <div class="field">
+              <label for="age">Age (years)</label>
+              <input id="age" name="age" type="number" inputmode="numeric" min="14" max="100" step="1" placeholder="e.g. 20" autocomplete="off">
+            </div>
+            <div class="field">
+              <label for="sex">Sex</label>
+              <select id="sex" name="sex">
+                <option value="">Choose…</option>
+                <option value="male">Male</option>
+                <option value="female">Female</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="height">Height (cm)</label>
+              <input id="height" name="height" type="number" inputmode="decimal" min="120" max="250" step="0.1" placeholder="e.g. 175" autocomplete="off">
+            </div>
+            <div class="field">
+              <label for="weight">Current weight (kg)</label>
+              <input id="weight" name="weight" type="number" inputmode="decimal" min="30" max="300" step="0.1" placeholder="e.g. 80" autocomplete="off">
+            </div>
+            <div class="field">
+              <label for="goalWeight">Goal weight (kg)</label>
+              <input id="goalWeight" name="goalWeight" type="number" inputmode="decimal" min="30" max="300" step="0.1" placeholder="e.g. 75" autocomplete="off">
+            </div>
+            <div class="field">
+              <label for="activity">Activity level</label>
+              <select id="activity" name="activity">
+                <option value="">Choose…</option>
+                <option value="1.2">Sedentary (1.2)</option>
+                <option value="1.375">Lightly active (1.375)</option>
+                <option value="1.55">Moderately active (1.55)</option>
+                <option value="1.725">Very active (1.725)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="steps">Average daily steps</label>
+              <input id="steps" name="steps" type="number" inputmode="numeric" min="0" max="100000" step="100" placeholder="e.g. 7000" autocomplete="off">
+            </div>
+            <div class="field">
+              <label for="watchCals">Apple Watch active calories (optional)</label>
+              <input id="watchCals" name="watchCals" type="number" inputmode="numeric" min="0" max="10000" step="1" placeholder="optional" autocomplete="off">
+            </div>
+            <div class="field">
+              <label for="pace">Goal pace (kg per week)</label>
+              <select id="pace" name="pace">
+                <option value="0.25">0.25 kg / week</option>
+                <option value="0.5" selected>0.5 kg / week</option>
+                <option value="0.75">0.75 kg / week</option>
+              </select>
+            </div>
+          </div>
+          <p class="note" id="out-watch-note" aria-live="polite"></p>
+        </form>
+
+        <div class="grid-2" style="margin-top:1rem">
+          <article class="card result-card">
+            <h3>BMI</h3>
+            <p class="result-value" id="out-bmi">—</p>
+            <p class="note" id="out-bmi-note">Enter your details to see results.</p>
+          </article>
+          <article class="card result-card teal">
+            <h3>BMR</h3>
+            <p class="result-value" id="out-bmr">—</p>
+            <p class="note" id="out-bmr-note">Basal metabolic rate — rough calories at complete rest (Mifflin–St Jeor).</p>
+          </article>
+          <article class="card result-card">
+            <h3>Maintenance calories (TDEE)</h3>
+            <p class="result-value" id="out-tdee">—</p>
+            <p class="note" id="out-tdee-note">Maintenance calories — BMR multiplied by your activity level.</p>
+          </article>
+          <article class="card result-card amber">
+            <h3>Daily calorie target</h3>
+            <p class="result-value" id="out-target">—</p>
+            <p class="note" id="out-target-note"></p>
+          </article>
+          <article class="card result-card teal">
+            <h3>Calories from steps</h3>
+            <p class="result-value" id="out-step-cals">—</p>
+            <p class="note" id="out-step-cals-note">Estimate only — steps × weight (kg) × 0.0005.</p>
+          </article>
+          <article class="card result-card">
+            <h3>Protein target</h3>
+            <p class="result-value" id="out-protein">—</p>
+            <p class="note" id="out-protein-note">About 1.6 g per kg of goal weight (range 1.6–2.0 g/kg).</p>
+          </article>
+          <article class="card result-card">
+            <h3>Water target</h3>
+            <p class="result-value" id="out-water">—</p>
+            <p class="note" id="out-water-note">About 35 ml per kg of current weight.</p>
+          </article>
+          <article class="card result-card amber">
+            <h3>Estimated weeks to goal</h3>
+            <p class="result-value" id="out-weeks">—</p>
+            <p class="note" id="out-weeks-note">Rough timeline if pace and intake stay steady.</p>
+          </article>
+        </div>
+
+        <article class="card" style="margin-top:1rem">
+          <h3>Burn more</h3>
+          <p class="note">Extra activity estimates using MET values (brisk walk 4.3, strength 5.0, moderate swim 6.0). kcal ≈ MET × kg × hours.</p>
+          <ul class="plain" id="out-burn"></ul>
+        </article>
+      </section>
+
+      <section class="section" aria-labelledby="weekly-log">
+        <div class="section-head">
+          <h2 id="weekly-log" class="amber">Weekly log</h2>
+        </div>
+        <p class="sub">A small check-in once a week. Saved only in this browser. Export a CSV any time.</p>
+
+        <form id="log-form" class="card" style="margin-top:1rem" aria-labelledby="weekly-log" novalidate>
+          <div class="form-grid">
+            <div class="field">
+              <label for="log-date">Date</label>
+              <input id="log-date" name="log-date" type="date" required>
+            </div>
+            <div class="field">
+              <label for="log-weight">Morning weight (kg)</label>
+              <input id="log-weight" name="log-weight" type="number" inputmode="decimal" min="30" max="300" step="0.1" placeholder="e.g. 80" required>
+            </div>
+            <div class="field">
+              <label for="log-steps">Average steps</label>
+              <input id="log-steps" name="log-steps" type="number" inputmode="numeric" min="0" max="100000" step="100" placeholder="e.g. 7000" required>
+            </div>
+            <div class="field">
+              <label for="log-gym">Gym sessions</label>
+              <input id="log-gym" name="log-gym" type="number" inputmode="numeric" min="0" max="14" step="1" placeholder="e.g. 3" required>
+            </div>
+            <div class="field">
+              <label for="log-wake">Average wake-up time</label>
+              <input id="log-wake" name="log-wake" type="time">
+            </div>
+          </div>
+          <p class="form-actions">
+            <button type="submit" class="btn btn-indigo">Add to log</button>
+            <button type="button" class="btn btn-ghost-dark" id="export-csv">Export CSV</button>
+          </p>
+        </form>
+
+        <p class="note" id="log-summary" style="margin-top:1rem" aria-live="polite"></p>
+
+        <div class="table-wrapper" style="margin-top:1rem">
+          <table>
+            <caption>Weekly entries</caption>
+            <thead>
+              <tr>
+                <th scope="col">Date</th>
+                <th scope="col">Morning weight</th>
+                <th scope="col">Average steps</th>
+                <th scope="col">Gym sessions</th>
+                <th scope="col">Average wake-up</th>
+                <th scope="col">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="log-body">
+              <tr><td colspan="6" data-label="Status">No entries yet. Add your first weekly check-in above.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="grid-2" style="margin-top:1rem">
+          <article class="card">
+            <h3>Weight over time</h3>
+            <div id="weight-chart" class="chart-wrap"></div>
+          </article>
+          <article class="card teal">
+            <h3>Average steps</h3>
+            <div id="steps-chart" class="chart-wrap"></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="card gray">
+          <h3>Disclaimer</h3>
+          <p>These are general estimates, not medical advice. Check with a doctor before big changes to diet, sleep or training — especially if you have a health condition. Apple Watch and calculator calories are approximations; use them for trends, not exact counting.</p>
+        </div>
+      </section>
+
+      <section class="cta-band">
+        <p class="cta-title">Pair this with the Health reset</p>
+        <p>Sleep, food and movement work best together. Use the Health reset plan alongside the watch habits and this tracker.</p>
+        <a class="btn btn-indigo" href="health.html">Open Health reset</a>
+      </section>
+
+    </div>
+  </main>
+  <footer class="site-footer">
+  <div class="footer-inner">
+    <div>
+      <h2>Hugo's Sports Guide</h2>
+      <p>A personal research site to help Hugo train regularly, with gyms, clubs and activities near Konstancin-Jeziorna. Updated weekly. Confirm prices and opening times on each official page before visiting. This is general information, not medical or nutrition advice.</p>
+    </div>
+    <div>
+      <h2>Explore</h2>
+      <ul class="footer-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="gyms.html">Gyms</a></li>
+        <li><a href="sports.html">Sports &amp; clubs</a></li>
+        <li><a href="coaching.html">Coaching &amp; nutrition</a></li>
+        <li><a href="health.html">Health reset</a></li>
+        <li><a href="tracker.html">Calorie tracker</a></li>
+        <li><a href="whats-new.html">What's new</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>For Hugo</h2>
+      <ul class="footer-links">
+        <li><a href="questionnaire.html">Questionnaire</a></li>
+        <li><a href="https://forms.gle/uddyDLhDRM2EnqLT9" rel="noopener noreferrer">Open the form</a></li>
+        <li><a href="gyms.html#sources">Sources</a></li>
+      </ul>
+    </div>
+  </div>
+  <p class="powered">Powered by Grok Bot.</p>
+</footer>
+  <script src="js/nav.js" defer></script>
+  <script src="js/tracker.js" defer></script>
+</body>
+</html>
