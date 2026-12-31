@@ -172,14 +172,14 @@
               <input id="goalWeight" name="goalWeight" type="number" inputmode="decimal" min="30" max="300" step="0.1" placeholder="e.g. 75" autocomplete="off">
             </div>
             <div class="field">
-              <label for="activity">Activity level</label>
-              <select id="activity" name="activity">
-                <option value="">Choose…</option>
-                <option value="1.2">Sedentary (1.2)</option>
+              <label for="activity">Activity level (not counting walking/steps)</label>
+              <select id="activity" name="activity" aria-describedby="activity-hint">
+                <option value="1.2" selected>Sedentary (1.2)</option>
                 <option value="1.375">Lightly active (1.375)</option>
                 <option value="1.55">Moderately active (1.55)</option>
                 <option value="1.725">Very active (1.725)</option>
               </select>
+              <p class="note" id="activity-hint">Steps are added separately below, so they are not counted twice.</p>
             </div>
             <div class="field">
               <label for="steps">Average daily steps</label>
@@ -213,9 +213,9 @@
             <p class="note" id="out-bmr-note">Basal metabolic rate — rough calories at complete rest (Mifflin–St Jeor).</p>
           </article>
           <article class="card result-card">
-            <h3>Maintenance calories (TDEE)</h3>
+            <h3>Base burn</h3>
             <p class="result-value" id="out-tdee">—</p>
-            <p class="note" id="out-tdee-note">Maintenance calories — BMR multiplied by your activity level.</p>
+            <p class="note" id="out-tdee-note">BMR × activity factor — not counting walking or steps.</p>
           </article>
           <article class="card result-card amber">
             <h3>Daily calorie target</h3>
@@ -223,9 +223,9 @@
             <p class="note" id="out-target-note"></p>
           </article>
           <article class="card result-card teal">
-            <h3>Calories from steps</h3>
+            <h3>Extra burn</h3>
             <p class="result-value" id="out-step-cals">—</p>
-            <p class="note" id="out-step-cals-note">Estimate only — steps × weight (kg) × 0.0005.</p>
+            <p class="note" id="out-step-cals-note">From steps, or Apple Watch active calories if you enter them.</p>
           </article>
           <article class="card result-card">
             <h3>Protein target</h3>
@@ -240,13 +240,13 @@
           <article class="card result-card amber">
             <h3>Estimated weeks to goal</h3>
             <p class="result-value" id="out-weeks">—</p>
-            <p class="note" id="out-weeks-note">Rough timeline if pace and intake stay steady.</p>
+            <p class="note" id="out-weeks-note">Includes your steps (or Watch calories) as extra burn on top of the eating target.</p>
           </article>
         </div>
 
         <article class="card" style="margin-top:1rem">
           <h3>Burn more</h3>
-          <p class="note">Extra activity estimates using MET values (brisk walk 4.3, strength 5.0, moderate swim 6.0). kcal ≈ MET × kg × hours.</p>
+          <p class="note">Extra activity on top of base burn. MET estimates: brisk walk 4.3, strength 5.0, moderate swim 6.0 (kcal ≈ MET × kg × hours). Steps use steps × weight × 0.0005.</p>
           <ul class="plain" id="out-burn"></ul>
         </article>
       </section>

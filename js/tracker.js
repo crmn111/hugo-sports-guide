@@ -153,6 +153,8 @@
       if (results.burn) results.burn.innerHTML = "";
       setText(results.bmiNote, "Enter your details to see results.");
       setText(results.targetNote, "");
+      setText($("out-weeks-note"), "Includes your steps (or Watch calories) as extra burn on top of the eating target.");
+      setText($("out-watch-note"), "");
       return;
     }
 
@@ -162,10 +164,7 @@
     const bmi = data.weight / (heightM * heightM);
     const healthyMin = 18.5 * heightM * heightM;
     const healthyMax = 24.9 * heightM * heightM;
-    setText(
-      results.bmi,
-      `${bmi.toFixed(1)} (${bmiCategory(bmi)})`
-    );
+    setText(results.bmi, `${bmi.toFixed(1)} (${bmiCategory(bmi)})`);
     setText(
       results.bmiNote,
       `A healthy weight range for this height is about ${healthyMin.toFixed(0)}–${healthyMax.toFixed(0)} kg (BMI 18.5–24.9).`
@@ -179,38 +178,49 @@
     $("out-bmr-note").textContent =
       "Basal metabolic rate — rough calories at complete rest (Mifflin–St Jeor).";
 
-    const tdee = bmr * data.activity;
-    setText(results.tdee, `${Math.round(tdee)} kcal`);
+    const baseBurn = bmr * data.activity;
+    setText(results.tdee, `${Math.round(baseBurn)} kcal`);
     $("out-tdee-note").textContent =
-      "Maintenance calories — BMR multiplied by your activity level.";
+      "Base burn = BMR × activity factor (not counting walking or steps).";
 
-    const deficit = (data.pace * 7700) / 7;
-    let target = tdee - deficit;
+    const paceDeficit = (data.pace * 7700) / 7;
+    const plannedTarget = baseBurn - paceDeficit;
     const floor = Math.max(bmr, data.sex === "male" ? 1500 : 1200);
+    let eatTarget = plannedTarget;
     let clamped = false;
-    if (target < floor) {
-      target = floor;
+    if (eatTarget < floor) {
+      eatTarget = floor;
       clamped = true;
     }
-    setText(results.target, `${Math.round(target)} kcal`);
+    setText(results.target, `${Math.round(eatTarget)} kcal`);
     setText(
       results.targetNote,
       clamped
-        ? `Raised to a safer floor of ${Math.round(floor)} kcal (not below BMR or ${data.sex === "male" ? "1,500" : "1,200"}). Check with a doctor before big calorie cuts.`
-        : `About ${Math.round(deficit)} kcal below maintenance for ${data.pace} kg per week.`
+        ? `What to eat: raised to a safer floor of ${Math.round(floor)} kcal (not below BMR or ${data.sex === "male" ? "1,500" : "1,200"}). This target does not change with steps — steps are an extra deficit. Check with a doctor before big calorie cuts.`
+        : `What to eat: base burn minus about ${Math.round(paceDeficit)} kcal for ${data.pace} kg/week. This target does not change with steps — steps are an extra deficit.`
     );
 
     const stepCals = data.steps * data.weight * 0.0005;
-    setText(results.stepCals, `≈ ${Math.round(stepCals)} kcal`);
-    $("out-step-cals-note").textContent =
-      "Estimate only — steps × weight (kg) × 0.0005. Watch numbers are estimates too.";
+    const useWatch = data.watchCals != null;
+    const extraBurn = useWatch ? data.watchCals : stepCals;
+    const totalBurn = baseBurn + extraBurn;
+
+    if (useWatch) {
+      setText(results.stepCals, `≈ ${Math.round(extraBurn)} kcal`);
+      $("out-step-cals-note").textContent =
+        `Using Apple Watch active calories instead of the step estimate (${Math.round(stepCals)} kcal from steps). Total daily burn ≈ ${Math.round(totalBurn)} kcal (base + Watch).`;
+      $("out-watch-note").textContent =
+        `Apple Watch active calories replace the step estimate for extra burn. Watch numbers are estimates — useful for trends, not exact counting.`;
+    } else {
+      setText(results.stepCals, `≈ ${Math.round(extraBurn)} kcal`);
+      $("out-step-cals-note").textContent =
+        `Step estimate: steps × weight (kg) × 0.0005. Total daily burn ≈ ${Math.round(totalBurn)} kcal (base + steps).`;
+      $("out-watch-note").textContent = "";
+    }
 
     const proteinLow = data.goalWeight * 1.6;
     const proteinHigh = data.goalWeight * 2.0;
-    setText(
-      results.protein,
-      `${Math.round(proteinLow)}–${Math.round(proteinHigh)} g`
-    );
+    setText(results.protein, `${Math.round(proteinLow)}–${Math.round(proteinHigh)} g`);
     $("out-protein-note").textContent =
       "About 1.6 g per kg of goal weight (range 1.6–2.0 g/kg).";
 
@@ -218,30 +228,45 @@
     setText(results.water, `≈ ${Math.round(waterMl / 100) / 10} L (${Math.round(waterMl)} ml)`);
     $("out-water-note").textContent = "About 35 ml per kg of current weight.";
 
+    // Planned pace deficit + extra burn = real daily deficit vs planned eating target
+    const realDeficit = paceDeficit + extraBurn;
+    const dietOnlyDeficit = baseBurn - eatTarget;
     const delta = data.weight - data.goalWeight;
+
     if (Math.abs(delta) < 0.05) {
       setText(results.weeks, "Already at goal weight");
       $("out-weeks-note").textContent = "Keep the habits that got you here.";
-    } else if (delta < 0 && data.pace > 0) {
-      const weeks = Math.abs(delta) / data.pace;
+    } else if (delta < 0) {
+      const gainKg = Math.abs(delta);
+      const weeksPaceOnly = gainKg / data.pace;
       const end = new Date();
-      end.setDate(end.getDate() + Math.round(weeks * 7));
+      end.setDate(end.getDate() + Math.round(weeksPaceOnly * 7));
       setText(
         results.weeks,
-        `About ${weeks.toFixed(1)} weeks (gain) · around ${formatDate(end)}`
+        `About ${weeksPaceOnly.toFixed(1)} weeks (gain) · around ${formatDate(end)}`
       );
       $("out-weeks-note").textContent =
-        "At this pace toward a higher goal weight. Adjust pace with a professional if needed.";
+        `Pace only (eating surplus). Extra burn from steps makes gaining slower — adjust food upward with a professional if needed.`;
+    } else if (realDeficit <= 0) {
+      setText(results.weeks, "Need more deficit");
+      $("out-weeks-note").textContent =
+        "Extra burn and the eating target are not creating a deficit yet. Lower intake (safely) or add steps.";
     } else {
-      const weeks = delta / data.pace;
+      const weeksWithExtra = (delta * 7700) / (realDeficit * 7);
+      const weeksPaceOnly = delta / data.pace;
+      const weeksSaved = weeksPaceOnly - weeksWithExtra;
+      const lossPerWeek = (realDeficit * 7) / 7700;
       const end = new Date();
-      end.setDate(end.getDate() + Math.round(weeks * 7));
+      end.setDate(end.getDate() + Math.round(weeksWithExtra * 7));
       setText(
         results.weeks,
-        `About ${weeks.toFixed(1)} weeks · around ${formatDate(end)}`
+        `About ${weeksWithExtra.toFixed(1)} weeks · around ${formatDate(end)}`
       );
+      const clampNote = clamped
+        ? ` Eating target was raised to ${Math.round(eatTarget)} kcal for safety (diet-only deficit about ${Math.round(dietOnlyDeficit)} kcal/day); the timeline still uses the planned ${data.pace} kg/week pace plus your extra burn.`
+        : "";
       $("out-weeks-note").textContent =
-        "Rough timeline if pace and intake stay steady. Real life varies week to week.";
+        `Without steps: about ${weeksPaceOnly.toFixed(1)} weeks (pace only). Your ${useWatch ? "Watch calories" : "steps"} save about ${weeksSaved.toFixed(1)} weeks. Expected loss with ${useWatch ? "Watch" : "steps"}: about ${lossPerWeek.toFixed(2)} kg per week (real deficit ≈ ${Math.round(realDeficit)} kcal/day).${clampNote}`;
     }
 
     const walk = 4.3 * data.weight * 0.5;
@@ -249,21 +274,24 @@
     const swim = 6.0 * data.weight * 0.5;
     const extraSteps = 2000 * data.weight * 0.0005;
     const monthKg = (extraSteps * 30) / 7700;
+    const withExtraStepsDeficit = paceDeficit + extraBurn + extraSteps;
+    const weeksNow = realDeficit > 0 && delta > 0 ? (delta * 7700) / (realDeficit * 7) : null;
+    const weeksPlus2k =
+      withExtraStepsDeficit > 0 && delta > 0
+        ? (delta * 7700) / (withExtraStepsDeficit * 7)
+        : null;
 
     results.burn.innerHTML = `
-      <li><strong>+2,000 steps:</strong> about ${Math.round(extraSteps)} kcal</li>
+      <li><strong>+2,000 steps:</strong> about ${Math.round(extraSteps)} kcal extra burn a day</li>
       <li><strong>30-minute brisk walk:</strong> about ${Math.round(walk)} kcal</li>
       <li><strong>45-minute strength session:</strong> about ${Math.round(strength)} kcal</li>
       <li><strong>30-minute moderate swim:</strong> about ${Math.round(swim)} kcal</li>
-      <li>2,000 extra steps a day is about <strong>${monthKg.toFixed(2)} kg</strong> in a month (estimate).</li>
+      <li>2,000 extra steps a day is about <strong>${monthKg.toFixed(2)} kg</strong> in a month (estimate).${
+        weeksNow != null && weeksPlus2k != null
+          ? ` That would shorten the goal timeline from about ${weeksNow.toFixed(1)} to ${weeksPlus2k.toFixed(1)} weeks.`
+          : ""
+      }</li>
     `;
-
-    if (data.watchCals != null) {
-      $("out-watch-note").textContent =
-        `Apple Watch active calories entered: ${Math.round(data.watchCals)} kcal — useful for trends, not exact counting.`;
-    } else {
-      $("out-watch-note").textContent = "";
-    }
   };
 
   const svgLine = (points, width, height, color) => {
@@ -392,6 +420,7 @@
     localStorage.removeItem(STORAGE_CALC);
     localStorage.removeItem(STORAGE_LOG);
     form.reset();
+    $("activity").value = "1.2";
     $("pace").value = "0.5";
     logForm.reset();
     showErrors = false;
@@ -460,6 +489,7 @@
 
   loadCalc();
   if (!$("pace").value) $("pace").value = "0.5";
+  if (!$("activity").value) $("activity").value = "1.2";
   calculate();
   renderLog();
 })();
