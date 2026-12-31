@@ -16,7 +16,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css">
 </head>
-<body>
+<body class="page-tracker">
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="header-inner">
@@ -46,11 +46,11 @@
         <p class="kicker">Steps · rings · calculator</p>
         <h1 id="page-title">Calories &amp; Apple Watch</h1>
         <p class="lede">A practical plan for burning more with the Apple Watch, plus a calorie calculator and weekly log that stay on this device. Progress over perfection — small daily wins add up.</p>
-        
       </div>
-    </section>    <div class="wrap">
+    </section>
+    <div class="wrap tracker-wrap">
 
-      <section class="section">
+      <section class="section tracker-privacy">
         <div class="card">
           <h3>Your numbers stay on this device only</h3>
           <p>Everything below is calculated in the browser. Inputs and the weekly log are saved in localStorage on this phone or computer — nothing is sent to a server, and there is no analytics. Clear the saved data any time.</p>
@@ -66,7 +66,7 @@
         </div>
         <p class="sub">Warm, practical habits that fill the rings and burn more over time. Watch calorie numbers are estimates — use them for trends, not exact counting.</p>
 
-        <div class="stack" style="margin-top:1rem">
+        <div class="plan-grid">
           <article class="card teal">
             <h3>1. Steps — build to 10,000 a day</h3>
             <p>Aim for 10,000 steps a day, building up by 1,000 a week from 6,000. Check the total in the Fitness app on iPhone, or on the watch in the Activity app or a steps complication. Every extra walk counts.</p>
@@ -145,110 +145,187 @@
         </div>
         <p class="sub">Enter your own numbers below. Fields start empty — nothing personal is hard-coded. Results update as you type and are remembered on this device only.</p>
 
-        <form id="calc-form" class="card" style="margin-top:1rem" aria-labelledby="calculator" novalidate>
-          <div class="form-grid">
-            <div class="field">
-              <label for="age">Age (years)</label>
-              <input id="age" name="age" type="number" inputmode="numeric" min="14" max="100" step="1" placeholder="e.g. 20" autocomplete="off">
+        <div class="calc-layout">
+          <aside class="watch-panel" aria-label="Watch day preview illustration">
+            <p class="watch-caption">Preview of how your day looks on your watch</p>
+            <p class="note watch-disclaimer">Illustration only — not an Apple product. No Apple logos or assets.</p>
+
+            <div class="watch-device" id="watch-device">
+              <div class="watch-band watch-band-top" aria-hidden="true"></div>
+              <div class="watch-case">
+                <div class="watch-bezel">
+                  <div class="watch-screen" id="watch-screen">
+                    <div class="watch-time" id="watch-time" aria-hidden="true">9:41</div>
+
+                    <div class="watch-face is-active" data-face="rings" id="face-rings">
+                      <svg class="rings-svg" viewBox="0 0 140 140" role="img" aria-labelledby="rings-title">
+                        <title id="rings-title">Activity rings preview</title>
+                        <defs>
+                          <marker id="arrow-move" markerWidth="4" markerHeight="4" refX="2" refY="2" orient="auto">
+                            <path d="M0,0 L4,2 L0,4 Z" fill="#FA114F"/>
+                          </marker>
+                          <marker id="arrow-exercise" markerWidth="4" markerHeight="4" refX="2" refY="2" orient="auto">
+                            <path d="M0,0 L4,2 L0,4 Z" fill="#92E82A"/>
+                          </marker>
+                          <marker id="arrow-stand" markerWidth="4" markerHeight="4" refX="2" refY="2" orient="auto">
+                            <path d="M0,0 L4,2 L0,4 Z" fill="#1EEAEF"/>
+                          </marker>
+                        </defs>
+                        <circle class="ring-track" cx="70" cy="70" r="54" pathLength="100"/>
+                        <circle class="ring-track" cx="70" cy="70" r="40" pathLength="100"/>
+                        <circle class="ring-track" cx="70" cy="70" r="26" pathLength="100"/>
+                        <circle class="ring-fill ring-move" id="ring-move" cx="70" cy="70" r="54" pathLength="100" marker-end="url(#arrow-move)"/>
+                        <circle class="ring-fill ring-move-lap" id="ring-move-lap" cx="70" cy="70" r="54" pathLength="100"/>
+                        <circle class="ring-fill ring-exercise" id="ring-exercise" cx="70" cy="70" r="40" pathLength="100" marker-end="url(#arrow-exercise)"/>
+                        <circle class="ring-fill ring-exercise-lap" id="ring-exercise-lap" cx="70" cy="70" r="40" pathLength="100"/>
+                        <circle class="ring-fill ring-stand" id="ring-stand" cx="70" cy="70" r="26" pathLength="100" marker-end="url(#arrow-stand)"/>
+                        <circle class="ring-fill ring-stand-lap" id="ring-stand-lap" cx="70" cy="70" r="26" pathLength="100"/>
+                      </svg>
+                      <ul class="ring-stats">
+                        <li class="stat-move"><span id="watch-move-val">0</span>/400 KCAL</li>
+                        <li class="stat-exercise"><span id="watch-exercise-val">0</span>/30 MIN</li>
+                        <li class="stat-stand"><span id="watch-stand-val">10</span>/12 HRS</li>
+                      </ul>
+                    </div>
+
+                    <div class="watch-face" data-face="steps" id="face-steps">
+                      <div class="steps-face">
+                        <svg class="footprints" viewBox="0 0 24 24" aria-hidden="true">
+                          <path fill="currentColor" d="M7.2 3.4c1.1-.3 2.2.6 2 1.8-.3 1.6-1.2 3-2.4 3.3-1.1.3-2.2-.6-2-1.8.3-1.6 1.2-3 2.4-3.3zm9.6 0c1.2.3 2.1 1.7 2.4 3.3.2 1.2-.9 2.1-2 1.8-1.2-.3-2.1-1.7-2.4-3.3-.2-1.2.9-2.1 2-1.8zM5.6 10.2c1.4 0 2.6 1.6 2.6 3.4S7 17 5.6 17 3 15.4 3 13.6s1.2-3.4 2.6-3.4zm12.8 0c1.4 0 2.6 1.6 2.6 3.4S19.8 17 18.4 17 15.8 15.4 15.8 13.6s1.2-3.4 2.6-3.4zM9.2 17.2c.9-.2 1.8.5 1.7 1.5-.2 1.4-1.1 2.6-2.2 2.8-.9.2-1.8-.5-1.7-1.5.2-1.4 1.1-2.6 2.2-2.8zm5.6 0c1.1.2 2 1.4 2.2 2.8.1 1-.6 1.7-1.7 1.5-1.1-.2-2-1.4-2.2-2.8-.1-1 .6-1.7 1.7-1.5z"/>
+                        </svg>
+                        <p class="steps-count" id="watch-steps-count">0</p>
+                        <p class="steps-label">STEPS</p>
+                        <p class="steps-distance" id="watch-distance">0.00 km</p>
+                        <div class="steps-progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="watch-steps-bar-wrap">
+                          <div class="steps-progress-fill" id="watch-steps-bar"></div>
+                        </div>
+                        <p class="steps-goal" id="watch-steps-goal">Goal 10,000</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="watch-crown" aria-hidden="true"></div>
+                <div class="watch-button" aria-hidden="true"></div>
+              </div>
+              <div class="watch-band watch-band-bottom" aria-hidden="true"></div>
             </div>
-            <div class="field">
-              <label for="sex">Sex</label>
-              <select id="sex" name="sex">
-                <option value="">Choose…</option>
-                <option value="male">Male</option>
-                <option value="female">Female</option>
-              </select>
+
+            <div class="watch-dots" role="tablist" aria-label="Watch preview screens">
+              <button type="button" class="watch-dot is-active" role="tab" aria-selected="true" aria-controls="face-rings" data-face="rings" id="dot-rings"><span class="visually-hidden">Activity rings</span></button>
+              <button type="button" class="watch-dot" role="tab" aria-selected="false" aria-controls="face-steps" data-face="steps" id="dot-steps"><span class="visually-hidden">Steps</span></button>
             </div>
-            <div class="field">
-              <label for="height">Height (cm)</label>
-              <input id="height" name="height" type="number" inputmode="decimal" min="120" max="250" step="0.1" placeholder="e.g. 175" autocomplete="off">
+            <p class="form-actions watch-actions">
+              <button type="button" class="btn btn-indigo" id="play-day">Play a day</button>
+            </p>
+          </aside>
+
+          <div class="calc-main">
+            <form id="calc-form" class="card calc-form" aria-labelledby="calculator" novalidate>
+              <div class="form-grid">
+                <div class="field">
+                  <label for="age">Age (years)</label>
+                  <input id="age" name="age" type="number" inputmode="numeric" min="14" max="100" step="1" placeholder="e.g. 20" autocomplete="off">
+                </div>
+                <div class="field">
+                  <label for="sex">Sex</label>
+                  <select id="sex" name="sex">
+                    <option value="">Choose…</option>
+                    <option value="male">Male</option>
+                    <option value="female">Female</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="height">Height (cm)</label>
+                  <input id="height" name="height" type="number" inputmode="decimal" min="120" max="250" step="0.1" placeholder="e.g. 175" autocomplete="off">
+                </div>
+                <div class="field">
+                  <label for="weight">Current weight (kg)</label>
+                  <input id="weight" name="weight" type="number" inputmode="decimal" min="30" max="300" step="0.1" placeholder="e.g. 80" autocomplete="off">
+                </div>
+                <div class="field">
+                  <label for="goalWeight">Goal weight (kg)</label>
+                  <input id="goalWeight" name="goalWeight" type="number" inputmode="decimal" min="30" max="300" step="0.1" placeholder="e.g. 75" autocomplete="off">
+                </div>
+                <div class="field">
+                  <label for="activity">Activity level (not counting walking/steps)</label>
+                  <select id="activity" name="activity" aria-describedby="activity-hint">
+                    <option value="1.2" selected>Sedentary (1.2)</option>
+                    <option value="1.375">Lightly active (1.375)</option>
+                    <option value="1.55">Moderately active (1.55)</option>
+                    <option value="1.725">Very active (1.725)</option>
+                  </select>
+                  <p class="note" id="activity-hint">Steps are added separately below, so they are not counted twice.</p>
+                </div>
+                <div class="field">
+                  <label for="steps">Average daily steps</label>
+                  <input id="steps" name="steps" type="number" inputmode="numeric" min="0" max="100000" step="100" placeholder="e.g. 7000" autocomplete="off">
+                </div>
+                <div class="field">
+                  <label for="watchCals">Apple Watch active calories (optional)</label>
+                  <input id="watchCals" name="watchCals" type="number" inputmode="numeric" min="0" max="10000" step="1" placeholder="optional" autocomplete="off">
+                </div>
+                <div class="field">
+                  <label for="pace">Goal pace (kg per week)</label>
+                  <select id="pace" name="pace">
+                    <option value="0.25">0.25 kg / week</option>
+                    <option value="0.5" selected>0.5 kg / week</option>
+                    <option value="0.75">0.75 kg / week</option>
+                  </select>
+                </div>
+              </div>
+              <p class="note" id="out-watch-note" aria-live="polite"></p>
+            </form>
+
+            <div class="results-grid">
+              <article class="card result-card">
+                <h3>BMI</h3>
+                <p class="result-value" id="out-bmi">—</p>
+                <p class="note" id="out-bmi-note">Enter your details to see results.</p>
+              </article>
+              <article class="card result-card teal">
+                <h3>BMR</h3>
+                <p class="result-value" id="out-bmr">—</p>
+                <p class="note" id="out-bmr-note">Basal metabolic rate — rough calories at complete rest (Mifflin–St Jeor).</p>
+              </article>
+              <article class="card result-card">
+                <h3>Base burn</h3>
+                <p class="result-value" id="out-tdee">—</p>
+                <p class="note" id="out-tdee-note">BMR × activity factor — not counting walking or steps.</p>
+              </article>
+              <article class="card result-card amber">
+                <h3>Daily calorie target</h3>
+                <p class="result-value" id="out-target">—</p>
+                <p class="note" id="out-target-note"></p>
+              </article>
+              <article class="card result-card teal">
+                <h3>Extra burn</h3>
+                <p class="result-value" id="out-step-cals">—</p>
+                <p class="note" id="out-step-cals-note">From steps, or Apple Watch active calories if you enter them.</p>
+              </article>
+              <article class="card result-card">
+                <h3>Protein target</h3>
+                <p class="result-value" id="out-protein">—</p>
+                <p class="note" id="out-protein-note">About 1.6 g per kg of goal weight (range 1.6–2.0 g/kg).</p>
+              </article>
+              <article class="card result-card">
+                <h3>Water target</h3>
+                <p class="result-value" id="out-water">—</p>
+                <p class="note" id="out-water-note">About 35 ml per kg of current weight.</p>
+              </article>
+              <article class="card result-card amber">
+                <h3>Estimated weeks to goal</h3>
+                <p class="result-value" id="out-weeks">—</p>
+                <p class="note" id="out-weeks-note">Includes your steps (or Watch calories) as extra burn on top of the eating target.</p>
+              </article>
             </div>
-            <div class="field">
-              <label for="weight">Current weight (kg)</label>
-              <input id="weight" name="weight" type="number" inputmode="decimal" min="30" max="300" step="0.1" placeholder="e.g. 80" autocomplete="off">
-            </div>
-            <div class="field">
-              <label for="goalWeight">Goal weight (kg)</label>
-              <input id="goalWeight" name="goalWeight" type="number" inputmode="decimal" min="30" max="300" step="0.1" placeholder="e.g. 75" autocomplete="off">
-            </div>
-            <div class="field">
-              <label for="activity">Activity level (not counting walking/steps)</label>
-              <select id="activity" name="activity" aria-describedby="activity-hint">
-                <option value="1.2" selected>Sedentary (1.2)</option>
-                <option value="1.375">Lightly active (1.375)</option>
-                <option value="1.55">Moderately active (1.55)</option>
-                <option value="1.725">Very active (1.725)</option>
-              </select>
-              <p class="note" id="activity-hint">Steps are added separately below, so they are not counted twice.</p>
-            </div>
-            <div class="field">
-              <label for="steps">Average daily steps</label>
-              <input id="steps" name="steps" type="number" inputmode="numeric" min="0" max="100000" step="100" placeholder="e.g. 7000" autocomplete="off">
-            </div>
-            <div class="field">
-              <label for="watchCals">Apple Watch active calories (optional)</label>
-              <input id="watchCals" name="watchCals" type="number" inputmode="numeric" min="0" max="10000" step="1" placeholder="optional" autocomplete="off">
-            </div>
-            <div class="field">
-              <label for="pace">Goal pace (kg per week)</label>
-              <select id="pace" name="pace">
-                <option value="0.25">0.25 kg / week</option>
-                <option value="0.5" selected>0.5 kg / week</option>
-                <option value="0.75">0.75 kg / week</option>
-              </select>
-            </div>
+
+            <article class="card burn-card">
+              <h3>Burn more</h3>
+              <p class="note">Extra activity on top of base burn. MET estimates: brisk walk 4.3, strength 5.0, moderate swim 6.0 (kcal ≈ MET × kg × hours). Steps use steps × weight × 0.0005.</p>
+              <ul class="plain" id="out-burn"></ul>
+            </article>
           </div>
-          <p class="note" id="out-watch-note" aria-live="polite"></p>
-        </form>
-
-        <div class="grid-2" style="margin-top:1rem">
-          <article class="card result-card">
-            <h3>BMI</h3>
-            <p class="result-value" id="out-bmi">—</p>
-            <p class="note" id="out-bmi-note">Enter your details to see results.</p>
-          </article>
-          <article class="card result-card teal">
-            <h3>BMR</h3>
-            <p class="result-value" id="out-bmr">—</p>
-            <p class="note" id="out-bmr-note">Basal metabolic rate — rough calories at complete rest (Mifflin–St Jeor).</p>
-          </article>
-          <article class="card result-card">
-            <h3>Base burn</h3>
-            <p class="result-value" id="out-tdee">—</p>
-            <p class="note" id="out-tdee-note">BMR × activity factor — not counting walking or steps.</p>
-          </article>
-          <article class="card result-card amber">
-            <h3>Daily calorie target</h3>
-            <p class="result-value" id="out-target">—</p>
-            <p class="note" id="out-target-note"></p>
-          </article>
-          <article class="card result-card teal">
-            <h3>Extra burn</h3>
-            <p class="result-value" id="out-step-cals">—</p>
-            <p class="note" id="out-step-cals-note">From steps, or Apple Watch active calories if you enter them.</p>
-          </article>
-          <article class="card result-card">
-            <h3>Protein target</h3>
-            <p class="result-value" id="out-protein">—</p>
-            <p class="note" id="out-protein-note">About 1.6 g per kg of goal weight (range 1.6–2.0 g/kg).</p>
-          </article>
-          <article class="card result-card">
-            <h3>Water target</h3>
-            <p class="result-value" id="out-water">—</p>
-            <p class="note" id="out-water-note">About 35 ml per kg of current weight.</p>
-          </article>
-          <article class="card result-card amber">
-            <h3>Estimated weeks to goal</h3>
-            <p class="result-value" id="out-weeks">—</p>
-            <p class="note" id="out-weeks-note">Includes your steps (or Watch calories) as extra burn on top of the eating target.</p>
-          </article>
         </div>
-
-        <article class="card" style="margin-top:1rem">
-          <h3>Burn more</h3>
-          <p class="note">Extra activity on top of base burn. MET estimates: brisk walk 4.3, strength 5.0, moderate swim 6.0 (kcal ≈ MET × kg × hours). Steps use steps × weight × 0.0005.</p>
-          <ul class="plain" id="out-burn"></ul>
-        </article>
       </section>
 
       <section class="section" aria-labelledby="weekly-log">
@@ -257,65 +334,69 @@
         </div>
         <p class="sub">A small check-in once a week. Saved only in this browser. Export a CSV any time.</p>
 
-        <form id="log-form" class="card" style="margin-top:1rem" aria-labelledby="weekly-log" novalidate>
-          <div class="form-grid">
-            <div class="field">
-              <label for="log-date">Date</label>
-              <input id="log-date" name="log-date" type="date" required>
-            </div>
-            <div class="field">
-              <label for="log-weight">Morning weight (kg)</label>
-              <input id="log-weight" name="log-weight" type="number" inputmode="decimal" min="30" max="300" step="0.1" placeholder="e.g. 80" required>
-            </div>
-            <div class="field">
-              <label for="log-steps">Average steps</label>
-              <input id="log-steps" name="log-steps" type="number" inputmode="numeric" min="0" max="100000" step="100" placeholder="e.g. 7000" required>
-            </div>
-            <div class="field">
-              <label for="log-gym">Gym sessions</label>
-              <input id="log-gym" name="log-gym" type="number" inputmode="numeric" min="0" max="14" step="1" placeholder="e.g. 3" required>
-            </div>
-            <div class="field">
-              <label for="log-wake">Average wake-up time</label>
-              <input id="log-wake" name="log-wake" type="time">
+        <div class="log-layout">
+          <div class="log-main">
+            <form id="log-form" class="card" aria-labelledby="weekly-log" novalidate>
+              <div class="form-grid form-grid-log">
+                <div class="field">
+                  <label for="log-date">Date</label>
+                  <input id="log-date" name="log-date" type="date" required>
+                </div>
+                <div class="field">
+                  <label for="log-weight">Morning weight (kg)</label>
+                  <input id="log-weight" name="log-weight" type="number" inputmode="decimal" min="30" max="300" step="0.1" placeholder="e.g. 80" required>
+                </div>
+                <div class="field">
+                  <label for="log-steps">Average steps</label>
+                  <input id="log-steps" name="log-steps" type="number" inputmode="numeric" min="0" max="100000" step="100" placeholder="e.g. 7000" required>
+                </div>
+                <div class="field">
+                  <label for="log-gym">Gym sessions</label>
+                  <input id="log-gym" name="log-gym" type="number" inputmode="numeric" min="0" max="14" step="1" placeholder="e.g. 3" required>
+                </div>
+                <div class="field">
+                  <label for="log-wake">Average wake-up time</label>
+                  <input id="log-wake" name="log-wake" type="time">
+                </div>
+              </div>
+              <p class="form-actions">
+                <button type="submit" class="btn btn-indigo">Add to log</button>
+                <button type="button" class="btn btn-ghost-dark" id="export-csv">Export CSV</button>
+              </p>
+            </form>
+
+            <p class="note" id="log-summary" aria-live="polite"></p>
+
+            <div class="table-wrapper">
+              <table>
+                <caption>Weekly entries</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Date</th>
+                    <th scope="col">Morning weight</th>
+                    <th scope="col">Average steps</th>
+                    <th scope="col">Gym sessions</th>
+                    <th scope="col">Average wake-up</th>
+                    <th scope="col">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="log-body">
+                  <tr><td colspan="6" data-label="Status">No entries yet. Add your first weekly check-in above.</td></tr>
+                </tbody>
+              </table>
             </div>
           </div>
-          <p class="form-actions">
-            <button type="submit" class="btn btn-indigo">Add to log</button>
-            <button type="button" class="btn btn-ghost-dark" id="export-csv">Export CSV</button>
-          </p>
-        </form>
 
-        <p class="note" id="log-summary" style="margin-top:1rem" aria-live="polite"></p>
-
-        <div class="table-wrapper" style="margin-top:1rem">
-          <table>
-            <caption>Weekly entries</caption>
-            <thead>
-              <tr>
-                <th scope="col">Date</th>
-                <th scope="col">Morning weight</th>
-                <th scope="col">Average steps</th>
-                <th scope="col">Gym sessions</th>
-                <th scope="col">Average wake-up</th>
-                <th scope="col">Actions</th>
-              </tr>
-            </thead>
-            <tbody id="log-body">
-              <tr><td colspan="6" data-label="Status">No entries yet. Add your first weekly check-in above.</td></tr>
-            </tbody>
-          </table>
-        </div>
-
-        <div class="grid-2" style="margin-top:1rem">
-          <article class="card">
-            <h3>Weight over time</h3>
-            <div id="weight-chart" class="chart-wrap"></div>
-          </article>
-          <article class="card teal">
-            <h3>Average steps</h3>
-            <div id="steps-chart" class="chart-wrap"></div>
-          </article>
+          <div class="log-charts">
+            <article class="card">
+              <h3>Weight over time</h3>
+              <div id="weight-chart" class="chart-wrap"></div>
+            </article>
+            <article class="card teal">
+              <h3>Average steps</h3>
+              <div id="steps-chart" class="chart-wrap"></div>
+            </article>
+          </div>
         </div>
       </section>
 

@@ -1,6 +1,11 @@
 (() => {
   const STORAGE_CALC = "hugo-tracker-calc";
   const STORAGE_LOG = "hugo-tracker-log";
+  const MOVE_GOAL = 400;
+  const EXERCISE_GOAL = 30;
+  const STAND_GOAL = 12;
+  const STAND_DEFAULT = 10;
+  const REDUCE_MOTION = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   const $ = (id) => document.getElementById(id);
   const form = $("calc-form");
@@ -143,9 +148,259 @@
       : null;
   };
 
+  /* —— Watch preview —— */
+
+  const weeklyStepGoal = (now = new Date()) => {
+    // Plan years: from late Dec 2026 the first week is 4 Jan 2027
+    const year = now.getMonth() === 11 && now.getDate() >= 30 ? now.getFullYear() + 1 : now.getFullYear();
+    const milestones = [
+      [new Date(year, 0, 4), 6000],
+      [new Date(year, 0, 11), 7000],
+      [new Date(year, 0, 18), 8000],
+      [new Date(year, 0, 25), 9000],
+      [new Date(year, 1, 1), 10000],
+    ];
+    let goal = 6000;
+    for (const [date, value] of milestones) {
+      if (now >= date) goal = value;
+    }
+    return goal;
+  };
+
+  const easeOutCubic = (t) => 1 - Math.pow(1 - t, 3);
+
+  const animateNumber = (el, from, to, duration, format) => {
+    if (!el) return;
+    if (REDUCE_MOTION || duration <= 0) {
+      el.textContent = format(to);
+      return;
+    }
+    const start = performance.now();
+    const tick = (now) => {
+      const t = Math.min(1, (now - start) / duration);
+      const value = from + (to - from) * easeOutCubic(t);
+      el.textContent = format(value);
+      if (t < 1) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  };
+
+  const setRingProgress = (baseId, lapId, ratio) => {
+    const base = $(baseId);
+    const lap = $(lapId);
+    if (!base || !lap) return;
+    const full = Math.min(Math.max(ratio, 0), 1);
+    const overflow = Math.max(0, Math.min(ratio - 1, 1));
+    base.style.strokeDashoffset = String(100 - full * 100);
+    lap.style.strokeDashoffset = String(100 - overflow * 100);
+    lap.style.opacity = overflow > 0.001 ? "0.9" : "0";
+  };
+
+  const formatClock = (minutesFromMidnight) => {
+    const h = Math.floor(minutesFromMidnight / 60) % 24;
+    const m = Math.floor(minutesFromMidnight % 60);
+    return `${h}:${String(m).padStart(2, "0")}`;
+  };
+
+  let watchDisplay = {
+    steps: 0,
+    move: 0,
+    exercise: 0,
+    stand: STAND_DEFAULT,
+    stepGoal: 10000,
+  };
+  let playDayToken = 0;
+
+  const getWatchMetrics = () => {
+    const stepGoal = weeklyStepGoal();
+    const stepsInput = num($("steps"));
+    const steps = stepsInput == null ? stepGoal : stepsInput;
+    const weight = num($("weight"));
+    const weightForSteps = weight == null ? 80 : weight;
+    const stepCals = steps * weightForSteps * 0.0005;
+    const watchCals = num($("watchCals"));
+    const move = watchCals != null ? watchCals : stepCals;
+    const exerciseRaw = steps / 100;
+    const exercise = Math.min(exerciseRaw, 99);
+    const stand = STAND_DEFAULT;
+    const distanceKm = (steps * 0.78) / 1000;
+    return { steps, stepGoal, move, exercise, stand, distanceKm, usingWatch: watchCals != null };
+  };
+
+  const renderWatch = (metrics, { animate = true, clockMinutes = null } = {}) => {
+    const duration = animate && !REDUCE_MOTION ? 1500 : 0;
+    const prev = watchDisplay;
+
+    animateNumber($("watch-steps-count"), prev.steps, metrics.steps, duration, (v) =>
+      Math.round(v).toLocaleString("en-GB")
+    );
+    animateNumber($("watch-move-val"), prev.move, metrics.move, duration, (v) =>
+      String(Math.round(v))
+    );
+    animateNumber($("watch-exercise-val"), prev.exercise, metrics.exercise, duration, (v) =>
+      String(Math.round(v))
+    );
+    animateNumber($("watch-stand-val"), prev.stand, metrics.stand, duration, (v) =>
+      String(Math.round(v))
+    );
+
+    setText($("watch-distance"), `${metrics.distanceKm.toFixed(2)} km`);
+    setText($("watch-steps-goal"), `Goal ${metrics.stepGoal.toLocaleString("en-GB")}`);
+
+    const stepPct = Math.min(100, (metrics.steps / Math.max(metrics.stepGoal, 1)) * 100);
+    const bar = $("watch-steps-bar");
+    const barWrap = $("watch-steps-bar-wrap");
+    if (bar) {
+      if (!duration) bar.style.transition = "none";
+      else bar.style.transition = "";
+      bar.style.width = `${stepPct}%`;
+    }
+    if (barWrap) barWrap.setAttribute("aria-valuenow", String(Math.round(stepPct)));
+
+    setRingProgress("ring-move", "ring-move-lap", metrics.move / MOVE_GOAL);
+    setRingProgress("ring-exercise", "ring-exercise-lap", metrics.exercise / EXERCISE_GOAL);
+    setRingProgress("ring-stand", "ring-stand-lap", metrics.stand / STAND_GOAL);
+
+    if (clockMinutes != null) setText($("watch-time"), formatClock(clockMinutes));
+    else if (!$("watch-time").dataset.playing) setText($("watch-time"), "9:41");
+
+    watchDisplay = {
+      steps: metrics.steps,
+      move: metrics.move,
+      exercise: metrics.exercise,
+      stand: metrics.stand,
+      stepGoal: metrics.stepGoal,
+    };
+  };
+
+  const updateWatchFromForm = (opts = {}) => {
+    const metrics = getWatchMetrics();
+    const same =
+      Math.round(metrics.steps) === Math.round(watchDisplay.steps) &&
+      Math.round(metrics.move) === Math.round(watchDisplay.move) &&
+      Math.round(metrics.exercise) === Math.round(watchDisplay.exercise) &&
+      Math.round(metrics.stand) === Math.round(watchDisplay.stand) &&
+      metrics.stepGoal === watchDisplay.stepGoal;
+    renderWatch(metrics, { ...opts, animate: opts.animate !== false && !same });
+  };
+
+  let faceIndex = 0;
+  const faces = ["rings", "steps"];
+  let faceTimer = null;
+
+  const showFace = (name) => {
+    faceIndex = Math.max(0, faces.indexOf(name));
+    document.querySelectorAll(".watch-face").forEach((el) => {
+      el.classList.toggle("is-active", el.dataset.face === name);
+    });
+    document.querySelectorAll(".watch-dot").forEach((el) => {
+      const active = el.dataset.face === name;
+      el.classList.toggle("is-active", active);
+      el.setAttribute("aria-selected", active ? "true" : "false");
+    });
+  };
+
+  const nextFace = () => {
+    faceIndex = (faceIndex + 1) % faces.length;
+    showFace(faces[faceIndex]);
+  };
+
+  const startFaceCarousel = () => {
+    if (REDUCE_MOTION) return;
+    stopFaceCarousel();
+    faceTimer = window.setInterval(nextFace, 5000);
+  };
+
+  const stopFaceCarousel = () => {
+    if (faceTimer) {
+      window.clearInterval(faceTimer);
+      faceTimer = null;
+    }
+  };
+
+  const playDay = () => {
+    const target = getWatchMetrics();
+    playDayToken += 1;
+    const token = playDayToken;
+    const startMin = 7 * 60;
+    const endMin = 21 * 60;
+    const duration = REDUCE_MOTION ? 0 : 4200;
+    const timeEl = $("watch-time");
+    if (timeEl) timeEl.dataset.playing = "1";
+    stopFaceCarousel();
+    showFace("rings");
+
+    if (!duration) {
+      renderWatch(target, { animate: false, clockMinutes: endMin });
+      if (timeEl) delete timeEl.dataset.playing;
+      startFaceCarousel();
+      return;
+    }
+
+    const zero = {
+      steps: 0,
+      stepGoal: target.stepGoal,
+      move: 0,
+      exercise: 0,
+      stand: 0,
+      distanceKm: 0,
+    };
+    renderWatch(zero, { animate: false, clockMinutes: startMin });
+
+    const start = performance.now();
+    const tick = (now) => {
+      if (token !== playDayToken) return;
+      const t = Math.min(1, (now - start) / duration);
+      const e = easeOutCubic(t);
+      const current = {
+        steps: target.steps * e,
+        stepGoal: target.stepGoal,
+        move: target.move * e,
+        exercise: target.exercise * e,
+        stand: target.stand * e,
+        distanceKm: target.distanceKm * e,
+      };
+      const clock = startMin + (endMin - startMin) * e;
+      renderWatch(current, { animate: false, clockMinutes: clock });
+      if (t < 0.55) showFace("rings");
+      else showFace("steps");
+      if (t < 1) requestAnimationFrame(tick);
+      else {
+        renderWatch(target, { animate: false, clockMinutes: endMin });
+        if (timeEl) delete timeEl.dataset.playing;
+        startFaceCarousel();
+      }
+    };
+    requestAnimationFrame(tick);
+  };
+
+  document.querySelectorAll(".watch-dot").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      showFace(btn.dataset.face);
+      stopFaceCarousel();
+      startFaceCarousel();
+    });
+  });
+
+  const watchScreen = $("watch-screen");
+  if (watchScreen) {
+    watchScreen.addEventListener("click", () => {
+      nextFace();
+      stopFaceCarousel();
+      startFaceCarousel();
+    });
+  }
+
+  const playBtn = $("play-day");
+  if (playBtn) playBtn.addEventListener("click", playDay);
+
+  /* —— Calculator —— */
+
   const calculate = () => {
     const data = validate();
     const empty = "—";
+    updateWatchFromForm({ animate: true });
+
     if (!data) {
       Object.values(results).forEach((el) => {
         if (el && el.tagName !== "UL") setText(el, empty);
@@ -228,7 +483,6 @@
     setText(results.water, `≈ ${Math.round(waterMl / 100) / 10} L (${Math.round(waterMl)} ml)`);
     $("out-water-note").textContent = "About 35 ml per kg of current weight.";
 
-    // Planned pace deficit + extra burn = real daily deficit vs planned eating target
     const realDeficit = paceDeficit + extraBurn;
     const dietOnlyDeficit = baseBurn - eatTarget;
     const delta = data.weight - data.goalWeight;
@@ -298,7 +552,6 @@
     if (!points.length) {
       return `<svg viewBox="0 0 ${width} ${height}" role="img" aria-label="No weight data yet" class="chart-svg"><text x="12" y="${height / 2}" fill="#6b7280" font-size="14">Add weekly entries to see a weight chart.</text></svg>`;
     }
-    const xs = points.map((p) => p.x);
     const ys = points.map((p) => p.y);
     const minY = Math.min(...ys);
     const maxY = Math.max(...ys);
@@ -490,6 +743,8 @@
   loadCalc();
   if (!$("pace").value) $("pace").value = "0.5";
   if (!$("activity").value) $("activity").value = "1.2";
+  showFace("rings");
   calculate();
   renderLog();
+  startFaceCarousel();
 })();
