@@ -60,6 +60,91 @@
         </div>
       </section>
 
+      <section class="section watch-hero" aria-labelledby="watch-hero-title">
+        <div class="watch-hero-grid">
+          <div class="watch-panel" aria-label="Watch day preview illustration">
+            <div class="watch-device" id="watch-device">
+              <div class="watch-band watch-band-top" aria-hidden="true"></div>
+              <div class="watch-case">
+                <div class="watch-bezel">
+                  <div class="watch-screen" id="watch-screen">
+                    <div class="watch-time" id="watch-time" aria-hidden="true">9:41</div>
+
+                    <div class="watch-face is-active" data-face="rings" id="face-rings">
+                      <div class="rings-layout">
+                        <svg class="rings-svg" viewBox="0 0 160 160" role="img" aria-labelledby="rings-title">
+                          <title id="rings-title">Activity rings preview</title>
+                          <defs>
+                            <marker id="arrow-move" markerWidth="5" markerHeight="5" refX="2.5" refY="2.5" orient="auto">
+                              <path d="M0,0 L5,2.5 L0,5 Z" fill="#FA114F"/>
+                            </marker>
+                            <marker id="arrow-exercise" markerWidth="5" markerHeight="5" refX="2.5" refY="2.5" orient="auto">
+                              <path d="M0,0 L5,2.5 L0,5 Z" fill="#92E82A"/>
+                            </marker>
+                            <marker id="arrow-stand" markerWidth="5" markerHeight="5" refX="2.5" refY="2.5" orient="auto">
+                              <path d="M0,0 L5,2.5 L0,5 Z" fill="#1EEAEF"/>
+                            </marker>
+                          </defs>
+                          <circle class="ring-track ring-track-move" cx="80" cy="80" r="66" pathLength="100"/>
+                          <circle class="ring-track ring-track-exercise" cx="80" cy="80" r="48" pathLength="100"/>
+                          <circle class="ring-track ring-track-stand" cx="80" cy="80" r="30" pathLength="100"/>
+                          <circle class="ring-fill ring-move" id="ring-move" cx="80" cy="80" r="66" pathLength="100" marker-end="url(#arrow-move)"/>
+                          <circle class="ring-fill ring-move-lap" id="ring-move-lap" cx="80" cy="80" r="66" pathLength="100"/>
+                          <circle class="ring-fill ring-exercise" id="ring-exercise" cx="80" cy="80" r="48" pathLength="100" marker-end="url(#arrow-exercise)"/>
+                          <circle class="ring-fill ring-exercise-lap" id="ring-exercise-lap" cx="80" cy="80" r="48" pathLength="100"/>
+                          <circle class="ring-fill ring-stand" id="ring-stand" cx="80" cy="80" r="30" pathLength="100" marker-end="url(#arrow-stand)"/>
+                          <circle class="ring-fill ring-stand-lap" id="ring-stand-lap" cx="80" cy="80" r="30" pathLength="100"/>
+                        </svg>
+                        <ul class="ring-stats">
+                          <li class="stat-move"><span id="watch-move-val">0</span>/400 KCAL</li>
+                          <li class="stat-exercise"><span id="watch-exercise-val">0</span>/30 MIN</li>
+                          <li class="stat-stand"><span id="watch-stand-val">10</span>/12 HRS</li>
+                        </ul>
+                      </div>
+                    </div>
+
+                    <div class="watch-face" data-face="steps" id="face-steps">
+                      <div class="steps-face">
+                        <svg class="footprints" viewBox="0 0 24 24" aria-hidden="true">
+                          <path fill="currentColor" d="M7.2 3.4c1.1-.3 2.2.6 2 1.8-.3 1.6-1.2 3-2.4 3.3-1.1.3-2.2-.6-2-1.8.3-1.6 1.2-3 2.4-3.3zm9.6 0c1.2.3 2.1 1.7 2.4 3.3.2 1.2-.9 2.1-2 1.8-1.2-.3-2.1-1.7-2.4-3.3-.2-1.2.9-2.1 2-1.8zM5.6 10.2c1.4 0 2.6 1.6 2.6 3.4S7 17 5.6 17 3 15.4 3 13.6s1.2-3.4 2.6-3.4zm12.8 0c1.4 0 2.6 1.6 2.6 3.4S19.8 17 18.4 17 15.8 15.4 15.8 13.6s1.2-3.4 2.6-3.4zM9.2 17.2c.9-.2 1.8.5 1.7 1.5-.2 1.4-1.1 2.6-2.2 2.8-.9.2-1.8-.5-1.7-1.5.2-1.4 1.1-2.6 2.2-2.8zm5.6 0c1.1.2 2 1.4 2.2 2.8.1 1-.6 1.7-1.7 1.5-1.1-.2-2-1.4-2.2-2.8-.1-1 .6-1.7 1.7-1.5z"/>
+                        </svg>
+                        <p class="steps-count" id="watch-steps-count">0</p>
+                        <p class="steps-label">STEPS</p>
+                        <p class="steps-distance" id="watch-distance">0.00 km</p>
+                        <div class="steps-progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="watch-steps-bar-wrap">
+                          <div class="steps-progress-fill" id="watch-steps-bar"></div>
+                        </div>
+                        <p class="steps-goal" id="watch-steps-goal">Goal 10,000</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="watch-crown" aria-hidden="true"></div>
+                <div class="watch-button" aria-hidden="true"></div>
+              </div>
+              <div class="watch-band watch-band-bottom" aria-hidden="true"></div>
+            </div>
+
+            <div class="watch-dots" role="tablist" aria-label="Watch preview screens">
+              <button type="button" class="watch-dot is-active" role="tab" aria-selected="true" aria-controls="face-rings" data-face="rings" id="dot-rings"><span class="visually-hidden">Activity rings</span></button>
+              <button type="button" class="watch-dot" role="tab" aria-selected="false" aria-controls="face-steps" data-face="steps" id="dot-steps"><span class="visually-hidden">Steps</span></button>
+            </div>
+          </div>
+
+          <div class="watch-hero-copy">
+            <p class="kicker watch-hero-kicker">Watch day preview</p>
+            <h2 id="watch-hero-title">Preview of how your day looks on your watch</h2>
+            <p class="lede watch-hero-lede">An illustration of Activity rings and steps — not an Apple product. It updates live from the calculator below.</p>
+            <p class="hero-step-goal" id="hero-step-goal">This week’s step goal: <strong>6,000</strong></p>
+            <p class="form-actions watch-actions">
+              <button type="button" class="btn btn-indigo" id="play-day">Play a day</button>
+              <a class="btn btn-ghost-dark" href="#calculator">Open calculator</a>
+            </p>
+            <p class="note watch-disclaimer">Illustration only — no Apple logos or assets. Numbers stay on this device.</p>
+          </div>
+        </div>
+      </section>
+
       <section class="section" aria-labelledby="watch-plan">
         <div class="section-head">
           <h2 id="watch-plan">Apple Watch plan</h2>
@@ -70,38 +155,12 @@
           <article class="card teal">
             <h3>1. Steps — build to 10,000 a day</h3>
             <p>Aim for 10,000 steps a day, building up by 1,000 a week from 6,000. Check the total in the Fitness app on iPhone, or on the watch in the Activity app or a steps complication. Every extra walk counts.</p>
-            <div class="table-wrapper" style="margin-top:1rem">
-              <table>
-                <caption>Daily step targets</caption>
-                <thead>
-                  <tr>
-                    <th scope="col">Week of</th>
-                    <th scope="col">Daily steps</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <th scope="row">4 January</th>
-                    <td data-label="Daily steps">6,000</td>
-                  </tr>
-                  <tr>
-                    <th scope="row">11 January</th>
-                    <td data-label="Daily steps">7,000</td>
-                  </tr>
-                  <tr>
-                    <th scope="row">18 January</th>
-                    <td data-label="Daily steps">8,000</td>
-                  </tr>
-                  <tr>
-                    <th scope="row">25 January</th>
-                    <td data-label="Daily steps">9,000</td>
-                  </tr>
-                  <tr>
-                    <th scope="row">1 February</th>
-                    <td data-label="Daily steps">10,000</td>
-                  </tr>
-                </tbody>
-              </table>
+            <div class="step-chips" aria-label="Daily step targets">
+              <div class="step-chip"><span class="step-chip-date">4 Jan</span><span class="step-chip-steps">6,000</span></div>
+              <div class="step-chip"><span class="step-chip-date">11 Jan</span><span class="step-chip-steps">7,000</span></div>
+              <div class="step-chip"><span class="step-chip-date">18 Jan</span><span class="step-chip-steps">8,000</span></div>
+              <div class="step-chip"><span class="step-chip-date">25 Jan</span><span class="step-chip-steps">9,000</span></div>
+              <div class="step-chip"><span class="step-chip-date">1 Feb</span><span class="step-chip-steps">10,000</span></div>
             </div>
             <p><strong>Easy ways to add steps</strong></p>
             <ul class="plain">
@@ -146,79 +205,6 @@
         <p class="sub">Enter your own numbers below. Fields start empty — nothing personal is hard-coded. Results update as you type and are remembered on this device only.</p>
 
         <div class="calc-layout">
-          <aside class="watch-panel" aria-label="Watch day preview illustration">
-            <p class="watch-caption">Preview of how your day looks on your watch</p>
-            <p class="note watch-disclaimer">Illustration only — not an Apple product. No Apple logos or assets.</p>
-
-            <div class="watch-device" id="watch-device">
-              <div class="watch-band watch-band-top" aria-hidden="true"></div>
-              <div class="watch-case">
-                <div class="watch-bezel">
-                  <div class="watch-screen" id="watch-screen">
-                    <div class="watch-time" id="watch-time" aria-hidden="true">9:41</div>
-
-                    <div class="watch-face is-active" data-face="rings" id="face-rings">
-                      <svg class="rings-svg" viewBox="0 0 140 140" role="img" aria-labelledby="rings-title">
-                        <title id="rings-title">Activity rings preview</title>
-                        <defs>
-                          <marker id="arrow-move" markerWidth="4" markerHeight="4" refX="2" refY="2" orient="auto">
-                            <path d="M0,0 L4,2 L0,4 Z" fill="#FA114F"/>
-                          </marker>
-                          <marker id="arrow-exercise" markerWidth="4" markerHeight="4" refX="2" refY="2" orient="auto">
-                            <path d="M0,0 L4,2 L0,4 Z" fill="#92E82A"/>
-                          </marker>
-                          <marker id="arrow-stand" markerWidth="4" markerHeight="4" refX="2" refY="2" orient="auto">
-                            <path d="M0,0 L4,2 L0,4 Z" fill="#1EEAEF"/>
-                          </marker>
-                        </defs>
-                        <circle class="ring-track" cx="70" cy="70" r="54" pathLength="100"/>
-                        <circle class="ring-track" cx="70" cy="70" r="40" pathLength="100"/>
-                        <circle class="ring-track" cx="70" cy="70" r="26" pathLength="100"/>
-                        <circle class="ring-fill ring-move" id="ring-move" cx="70" cy="70" r="54" pathLength="100" marker-end="url(#arrow-move)"/>
-                        <circle class="ring-fill ring-move-lap" id="ring-move-lap" cx="70" cy="70" r="54" pathLength="100"/>
-                        <circle class="ring-fill ring-exercise" id="ring-exercise" cx="70" cy="70" r="40" pathLength="100" marker-end="url(#arrow-exercise)"/>
-                        <circle class="ring-fill ring-exercise-lap" id="ring-exercise-lap" cx="70" cy="70" r="40" pathLength="100"/>
-                        <circle class="ring-fill ring-stand" id="ring-stand" cx="70" cy="70" r="26" pathLength="100" marker-end="url(#arrow-stand)"/>
-                        <circle class="ring-fill ring-stand-lap" id="ring-stand-lap" cx="70" cy="70" r="26" pathLength="100"/>
-                      </svg>
-                      <ul class="ring-stats">
-                        <li class="stat-move"><span id="watch-move-val">0</span>/400 KCAL</li>
-                        <li class="stat-exercise"><span id="watch-exercise-val">0</span>/30 MIN</li>
-                        <li class="stat-stand"><span id="watch-stand-val">10</span>/12 HRS</li>
-                      </ul>
-                    </div>
-
-                    <div class="watch-face" data-face="steps" id="face-steps">
-                      <div class="steps-face">
-                        <svg class="footprints" viewBox="0 0 24 24" aria-hidden="true">
-                          <path fill="currentColor" d="M7.2 3.4c1.1-.3 2.2.6 2 1.8-.3 1.6-1.2 3-2.4 3.3-1.1.3-2.2-.6-2-1.8.3-1.6 1.2-3 2.4-3.3zm9.6 0c1.2.3 2.1 1.7 2.4 3.3.2 1.2-.9 2.1-2 1.8-1.2-.3-2.1-1.7-2.4-3.3-.2-1.2.9-2.1 2-1.8zM5.6 10.2c1.4 0 2.6 1.6 2.6 3.4S7 17 5.6 17 3 15.4 3 13.6s1.2-3.4 2.6-3.4zm12.8 0c1.4 0 2.6 1.6 2.6 3.4S19.8 17 18.4 17 15.8 15.4 15.8 13.6s1.2-3.4 2.6-3.4zM9.2 17.2c.9-.2 1.8.5 1.7 1.5-.2 1.4-1.1 2.6-2.2 2.8-.9.2-1.8-.5-1.7-1.5.2-1.4 1.1-2.6 2.2-2.8zm5.6 0c1.1.2 2 1.4 2.2 2.8.1 1-.6 1.7-1.7 1.5-1.1-.2-2-1.4-2.2-2.8-.1-1 .6-1.7 1.7-1.5z"/>
-                        </svg>
-                        <p class="steps-count" id="watch-steps-count">0</p>
-                        <p class="steps-label">STEPS</p>
-                        <p class="steps-distance" id="watch-distance">0.00 km</p>
-                        <div class="steps-progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="watch-steps-bar-wrap">
-                          <div class="steps-progress-fill" id="watch-steps-bar"></div>
-                        </div>
-                        <p class="steps-goal" id="watch-steps-goal">Goal 10,000</p>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-                <div class="watch-crown" aria-hidden="true"></div>
-                <div class="watch-button" aria-hidden="true"></div>
-              </div>
-              <div class="watch-band watch-band-bottom" aria-hidden="true"></div>
-            </div>
-
-            <div class="watch-dots" role="tablist" aria-label="Watch preview screens">
-              <button type="button" class="watch-dot is-active" role="tab" aria-selected="true" aria-controls="face-rings" data-face="rings" id="dot-rings"><span class="visually-hidden">Activity rings</span></button>
-              <button type="button" class="watch-dot" role="tab" aria-selected="false" aria-controls="face-steps" data-face="steps" id="dot-steps"><span class="visually-hidden">Steps</span></button>
-            </div>
-            <p class="form-actions watch-actions">
-              <button type="button" class="btn btn-indigo" id="play-day">Play a day</button>
-            </p>
-          </aside>
-
           <div class="calc-main">
             <form id="calc-form" class="card calc-form" aria-labelledby="calculator" novalidate>
               <div class="form-grid">

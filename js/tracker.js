@@ -169,18 +169,24 @@
 
   const easeOutCubic = (t) => 1 - Math.pow(1 - t, 3);
 
+  const numberAnimTokens = new WeakMap();
+
   const animateNumber = (el, from, to, duration, format) => {
     if (!el) return;
+    const token = (numberAnimTokens.get(el) || 0) + 1;
+    numberAnimTokens.set(el, token);
     if (REDUCE_MOTION || duration <= 0) {
       el.textContent = format(to);
       return;
     }
     const start = performance.now();
     const tick = (now) => {
+      if (numberAnimTokens.get(el) !== token) return;
       const t = Math.min(1, (now - start) / duration);
       const value = from + (to - from) * easeOutCubic(t);
       el.textContent = format(value);
       if (t < 1) requestAnimationFrame(tick);
+      else el.textContent = format(to);
     };
     requestAnimationFrame(tick);
   };
@@ -246,6 +252,10 @@
 
     setText($("watch-distance"), `${metrics.distanceKm.toFixed(2)} km`);
     setText($("watch-steps-goal"), `Goal ${metrics.stepGoal.toLocaleString("en-GB")}`);
+    const heroGoal = $("hero-step-goal");
+    if (heroGoal) {
+      heroGoal.innerHTML = `This week’s step goal: <strong>${metrics.stepGoal.toLocaleString("en-GB")}</strong>`;
+    }
 
     const stepPct = Math.min(100, (metrics.steps / Math.max(metrics.stepGoal, 1)) * 100);
     const bar = $("watch-steps-bar");
@@ -291,7 +301,9 @@
   const showFace = (name) => {
     faceIndex = Math.max(0, faces.indexOf(name));
     document.querySelectorAll(".watch-face").forEach((el) => {
-      el.classList.toggle("is-active", el.dataset.face === name);
+      const active = el.dataset.face === name;
+      el.classList.toggle("is-active", active);
+      el.setAttribute("aria-hidden", active ? "false" : "true");
     });
     document.querySelectorAll(".watch-dot").forEach((el) => {
       const active = el.dataset.face === name;
